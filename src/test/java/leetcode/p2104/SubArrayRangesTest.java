@@ -11,17 +11,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class SubArrayRangesTest {
 
-    private Solution underTest;
+    private SolutionV1 v1;
 
     @BeforeEach
     void setUp() {
-        underTest = new Solution();
+        v1 = new SolutionV1();
     }
 
     @ParameterizedTest
     @MethodSource("testSource")
-    void testSubArrayRanges(int[] nums, long sum) {
-        assertThat(underTest.subArrayRanges(nums)).isEqualTo(sum);
+    void testV1(int[] nums, long sum) {
+        assertThat(v1.subArrayRanges(nums)).isEqualTo(sum);
     }
 
     static Stream<Arguments> testSource() {

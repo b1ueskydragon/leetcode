@@ -1,6 +1,6 @@
 package leetcode.p2104;
 
-class Solution {
+class SolutionV1 {
     public long subArrayRanges(int[] nums) {
         final int n = nums.length;
         long acc = 0;
