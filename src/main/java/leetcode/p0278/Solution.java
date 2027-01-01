@@ -7,23 +7,21 @@ package leetcode.p0278;
  * All the versions after a bad version are also bad.
  */
 class Solution extends VersionControl {
-  public int firstBadVersion(int n) {
-    int l = 1;
-    int r = n;
-    while (l < r) {
-      int mid = l + (r - l) / 2;
-      if (!isBadVersion(mid)) l = mid + 1;
-      else r = mid; // keep it in place. should check if is the first or not.
+    public int firstBadVersion(int n) {
+        int l = 1;
+        int r = n;
+        while (l < r) {
+            // left-aligned center
+            // do not fix l in the center
+            int m = l + (r - l) / 2;
+            if (!isBadVersion(m)) {
+                // try the right half
+                l = m + 1;
+            } else {
+                // still m can be the answer yet attemptable
+                r = m;
+            }
+        }
+        return r;
     }
-    return l;
-  }
-}
-
-/**
- * A mock class and mock return to pass the compilation.
- */
-class VersionControl {
-  boolean isBadVersion(int version) {
-    return true;
-  }
 }
