@@ -25,3 +25,12 @@ class Solution extends VersionControl {
         return r;
     }
 }
+
+/**
+ * A mocked return value.
+ */
+class VersionControl {
+    boolean isBadVersion(int version) {
+        return false;
+    }
+}
