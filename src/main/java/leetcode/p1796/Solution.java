@@ -3,28 +3,27 @@ package leetcode.p1796;
 class Solution {
     // s consists of only lowercase English letters and digits.
     public int secondHighest(String s) {
-        // 0-9
-        final boolean[] exists = new boolean[10];
+        // the possible max bit is (1 << 10) - 1
+        // MSB represents 9 and LSB represents 0
+        int bit = 0;
         for (int i = 0; i < s.length(); i++) {
-            final char c = s.charAt(i);
-            if (c - '0' >= 0 && c - '0' <= 9) {
-                exists[c - '0'] = true;
+            final int d = s.charAt(i) - '0'; // assume as a digit
+            if (d >= 0 && d <= 9) {
+                bit |= (1 << d); // an existence check (0->1) is enough
             }
         }
-        int largest = -1;
-        int secondLargest = -1;
-        for (int d = 9; d >= 0; d--) {
-            if (!exists[d]) {
-                continue;
+        int digit = 0, first = -1, second = -1;
+        while (bit > 0) {
+            if ((bit & 1) == 1) {
+                second = Math.max(second, digit);
+                final int a = Math.max(first, second);
+                final int b = Math.min(first, second);
+                first = a;
+                second = b;
             }
-            secondLargest = Math.max(secondLargest, d);
-            // keep the order
-            if (secondLargest > largest) {
-                int tmp = secondLargest;
-                secondLargest = largest;
-                largest = tmp;
-            }
+            bit >>>= 1;
+            digit++;
         }
-        return secondLargest;
+        return second;
     }
 }
